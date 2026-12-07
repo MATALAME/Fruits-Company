@@ -1,25 +1,21 @@
-//1.Grab Data 
-/*I kept getting a CORS error whenever i wanted to fetch from the internet, I used AI to help me and it gave me a proxy that helps get through the CORS error, the issue is that it temporarily works. 
-
-fetch('https://cors-anywhere.herokuapp.com/https://www.fruityvice.com/api/fruit/all')
-    .then(response => response.json()) 
-    .then(data => {
+//1. Grab the local fruit dataset so the visualization is available without a third-party API.
+d3.csv("./all.csv")
+    .then(rows => {
+        const data = rows.map(row => ({
+            name: row.name,
+            family: row.family,
+            nutritions: {
+                calories: Number(row["nutritions__calories"]),
+                protein: Number(row["nutritions__protein"]),
+                sugar: Number(row["nutritions__sugar"]),
+                carbohydrates: Number(row["nutritions__carbohydrates"])
+            }
+        }));
         createBubbles(data);
     })
-
-Even when it temporarily worked it gave me errors such as "too many requests" so I'm currently using a csv till I find a more effective solution for the CORS error*/
-
-// d3.csv("all.csv").then((data) => {
-//   createBubbles(data);
-// });
-
-//I kept getting a CORS error, but I managed to get the "Allow CORS: Access-Control-Allow-origin" extension on Chrome which removed the CORS error.
-//https://mybrowseraddon.com/access-control-allow-origin.html?v=0.1.9&type=install 
- 
-fetch('https://www.fruityvice.com/api/fruit/all')
-    .then(response => response.json()) 
-    .then(data => {
-        createBubbles(data);  
+    .catch(error => {
+        console.error("Unable to load fruit data for the bubble chart:", error);
+        document.querySelector("#force").textContent = "The fruit guide could not load. Please refresh to try again.";
     });
 
 // Global variables, I did this so the data can be accessible to all the functions and the bubbles too
@@ -28,25 +24,28 @@ fetch('https://www.fruityvice.com/api/fruit/all')
 
 //2. SET UP/ CREATE SVG
 let Bubbles;
-let HEIGHT = window.innerHeight,
-    WIDTH = window.innerWidth;
+let HEIGHT = Math.min(540, Math.max(360, window.innerHeight * 0.62)),
+    WIDTH = Math.max(320, document.querySelector("#force").clientWidth - 36);
 
     let svg = d3
     .select("#force")
     .append("svg")
     .attr("height", HEIGHT)
     .attr("width", WIDTH)
+      .attr("viewBox", `0 0 ${WIDTH} ${HEIGHT}`)
+      .attr("role", "img")
+      .attr("aria-label", "Interactive bubble chart of fruit calories")
     // .style("background-color", "#f3f3f3")  // The SVG looked flat on the page and I decided to make the background a bit grey to make it stand out. 
     .style("border-radius", "20px"); 
 
 // Create Scales
 let rScale;
 
-const colorScale = d3.scaleThreshold() /*Determines the colours by how many calories they have. 0-25 = Lighter green, 25 - 50 = light green, 50 -75 = dark green, 75-100 = darker green, More than 100 = darkest green. */
+const colorScale = d3.scaleThreshold()
     .domain([25, 50, 75, 100])
-    .range(["#648500", "#68BB59", "#4CBB17", "#1E5631", "#062905"]);
+    .range(["#dce8c6", "#a5c284", "#6c9b64", "#3f714d", "#244a37"]);
 
-const calorieRanges = ["0-25", "25-50", "50-75", "75-100", "More than 100"]; //These are the ranges for the Legend and the colours that correspond with the calories.
+const calorieRanges = ["0-25", "25-50", "50-75", "75-100", "More than 100"];
 
 function createBubbles(data) {
   // 3. Create Scales
@@ -74,7 +73,7 @@ function createBubbles(data) {
       .on("mouseenter", function (event, d) {
           tooltip
               .style("visibility", "visible")
-              .text(`${d.name}: ${d.nutritions.calories}g calories, ${d.nutritions.protein}g protein`);
+              .text(`${d.name}: ${d.nutritions.calories} kcal, ${d.nutritions.protein}g protein`);
       })
       .on("mousemove", function (event) {
           tooltip
@@ -93,10 +92,9 @@ function createBubbles(data) {
 
   const forceXSplit = d3.forceX(d => {
       if (d.nutritions.calories < 50) {
-          return WIDTH / 4;  // Position for less than 50 calories
-      } else if (d.nutritions.calories >= 50 && d.nutritions.calories <= 628) {
-          return WIDTH / 2;  // Position for between 50 and 628 calories
+          return WIDTH / 4;
       }
+      return (WIDTH * 3) / 4;
   }).strength(0.05);
 
   const simulation = d3
@@ -110,11 +108,11 @@ function createBubbles(data) {
       Bubbles.attr("cx", d => d.x).attr("cy", d => d.y);
   });
 
-  // 7. Add headings for Weight Loss and Weight Gain
+  // 7. Add calorie-range headings for the split view.
   const weightLossHeading = svg.append("text")
       .attr("class", "weight-loss-heading")
-      .text("WEIGHT LOSS")
-      .attr("font-size", "30px")
+      .text("LOWER CALORIES")
+      .attr("font-size", "16px")
       .attr("font-weight", "bold")
       .attr("x", WIDTH / 4)
       .attr("y", 30) 
@@ -123,10 +121,10 @@ function createBubbles(data) {
 
   const weightGainHeading = svg.append("text")
       .attr("class", "weight-gain-heading")
-      .text("WEIGHT GAIN")
-      .attr("font-size", "30px")
+      .text("HIGHER CALORIES")
+      .attr("font-size", "16px")
       .attr("font-weight", "bold")
-      .attr("x", WIDTH / 2) 
+      .attr("x", (WIDTH * 3) / 4)
       .attr("y", 30) 
       .attr("text-anchor", "middle")
       .style("visibility", "hidden"); // Also starts off as hidden, and only be visible on click.

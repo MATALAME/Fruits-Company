@@ -27,7 +27,10 @@ const container = document.getElementById('diet-cards');
 
 dietPlan.map(plan => {
     const card = document.createElement('article');
-    card.classList.add('card');
+    card.classList.add('card', `card--${plan.name.split(' ')[0].toLowerCase()}`);
+    if (plan.id === 2) {
+        card.classList.add('card--featured');
+    }
 
     let planPage = '';
     if (plan.id === 1) {

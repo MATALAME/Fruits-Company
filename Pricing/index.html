@@ -19,6 +19,8 @@
     <link rel = "stylesheet" href = "../CSS/unlockPage.css">
     <link rel = "stylesheet" href = "../CSS/navBar.css">
     <link rel = "stylesheet" href = "../CSS/footer.css">
+    <link rel="stylesheet" href="../CSS/premium.css">
+    <link rel="stylesheet" href="../CSS/pricing-redesign.css">
 
 </head>
 <body>
@@ -30,18 +32,98 @@
     </header>
 
     <main>
-        <section class = "Buy-info" >
-            <h1> Diet Plans Pricing </h1>
-            <!--<h2> Transform Your Wellness: Dive into Our Monthy Fruit Subscription Today! </h2> -->
-            <p> Select one of our three plans to start your journey to a more healthier lifestyle, inspired by fruits.</p>
-        </section>
+        <div class="pricing-layout">
+            <section class="pricing-hero">
+                <div class="pricing-hero-copy">
+                    <p class="pricing-kicker"><span></span> GOOD HABITS, MADE PERSONAL</p>
+                    <h1>A little plan.<br><em>A lot of good.</em></h1>
+                    <p>More colour on your plate. More support in your corner. Find a fruit-inspired plan that feels right for you.</p>
+                </div>
+                <div class="pricing-hero-note"><span>THREE WAYS TO</span><strong>grow<br>well.</strong><span>✳</span></div>
+                <p class="pricing-hero-bottom">A FRESHER ROUTINE STARTS HERE <span aria-hidden="true">↓</span></p>
+            </section>
 
+            <section class="pricing-plans" aria-labelledby="plans-heading">
+                <div class="pricing-section-heading">
+                    <div><p class="pricing-kicker">PICK YOUR KIND OF GOOD</p><h2 id="plans-heading">Meet your <em>match.</em></h2></div>
+                    <p>Three fruit-forward plans, each with its own flavour and level of support. Prices shown per month.</p>
+                </div>
+                <div class="pricing-grid" id="diet-cards">
+                    <article class="pricing-card pricing-card--citrus">
+                        <div class="pricing-card-image"><img src="../Images/CitrusPlan.jpg" alt="Citrus plan"><span>01 / BASIC</span></div>
+                        <div class="pricing-card-body">
+                            <p class="pricing-card-label">A BRIGHT BEGINNING</p>
+                            <h3>Citrus <em>Plan</em></h3>
+                            <p class="pricing-card-description">A fresh foundation for bringing more fruit into your routine.</p>
+                            <p class="pricing-card-price"><strong>R120</strong><span> / month</span></p>
+                            <p class="pricing-includes">WHAT'S INCLUDED</p>
+                            <ul><li>Weekly citrus-focused meal plans</li><li>Recipes and nutritional tips</li><li>Monthly progress check-in</li><li>One mentor session each month</li></ul>
+                            <p class="pricing-mentor">YOUR MENTOR <strong>Jaden Simon</strong></p>
+                            <a class="pricing-card-link" href="./citrusPlan.html">Explore Citrus <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                    <article class="pricing-card pricing-card--tropical">
+                        <div class="pricing-card-image"><img src="../Images/TropicalPlan.jpg" alt="Tropical plan"><span>02 / PREMIUM</span></div>
+                        <div class="pricing-card-body">
+                            <p class="pricing-card-label">A LITTLE MORE GUIDANCE</p>
+                            <h3>Tropical <em>Plan</em></h3>
+                            <p class="pricing-card-description">A personalised approach with more room to learn and grow.</p>
+                            <p class="pricing-card-price"><strong>R180</strong><span> / month</span></p>
+                            <p class="pricing-includes">WHAT'S INCLUDED</p>
+                            <ul><li>Custom tropical meal plans</li><li>Weekly shopping lists</li><li>Two mentor sessions each month</li><li>Fitness tips and online events</li></ul>
+                            <p class="pricing-mentor">YOUR MENTOR <strong>Kea Khumalo</strong></p>
+                            <a class="pricing-card-link" href="./tropicalPlan.html">Explore Tropical <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                    <article class="pricing-card pricing-card--berry">
+                        <div class="pricing-card-image"><img src="../Images/BerryPlan.jpg" alt="Berry plan"><span>03 / ELITE</span></div>
+                        <div class="pricing-card-body">
+                            <p class="pricing-card-label">SUPPORT, ALL THE WAY</p>
+                            <h3>Berry <em>Plan</em></h3>
+                            <p class="pricing-card-description">More frequent support to keep your momentum going.</p>
+                            <p class="pricing-card-price"><strong>R220</strong><span> / month</span></p>
+                            <p class="pricing-includes">WHAT'S INCLUDED</p>
+                            <ul><li>Tailored berry-based meal plans</li><li>Daily tips and reminders</li><li>Weekly coaching sessions</li><li>Unlimited mentor support</li></ul>
+                            <p class="pricing-mentor">YOUR MENTOR <strong>Thando Moreleta</strong></p>
+                            <a class="pricing-card-link" href="./berryPlan.html">Explore Berry <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                </div>
+                <p class="pricing-demo-note">This site is a demonstration. Checkout does not process payments or create subscriptions.</p>
+            </section>
 
-        <div class="card-container" id="diet-cards">
-            <!--The Java will enter-->
+            <section class="pricing-compare">
+                <div class="pricing-compare-copy"><p class="pricing-kicker">THE DETAILS, SIMPLIFIED</p><h2>A little clarity <em>goes a long way.</em></h2><p>Every plan starts with fruit-inspired meals. Choose the rhythm of guidance that works for you.</p></div>
+                <div class="pricing-table-wrap">
+                    <table>
+                        <caption class="pricing-sr-only">Comparison of Citrus, Tropical and Berry plans</caption>
+                        <thead><tr><th scope="col">THE DETAILS</th><th scope="col">CITRUS</th><th scope="col">TROPICAL</th><th scope="col">BERRY</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Monthly price</th><td>R120</td><td>R180</td><td>R220</td></tr>
+                            <tr><th scope="row">Meal plans</th><td>Weekly citrus</td><td>Custom tropical</td><td>Tailored berry</td></tr>
+                            <tr><th scope="row">Guidance</th><td>1 session / month</td><td>2 sessions / month</td><td>Weekly coaching</td></tr>
+                            <tr><th scope="row">A little extra</th><td>Recipes &amp; check-ins</td><td>Shopping lists &amp; events</td><td>Daily tips &amp; mentor support</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="pricing-table-hint">Scroll to compare plans on smaller screens <span aria-hidden="true">→</span></p>
+            </section>
+
+            <section class="pricing-questions">
+                <div><p class="pricing-kicker">GOOD TO KNOW</p><h2>Questions? <em>Let’s peel it back.</em></h2><p>A little more detail to help you find your fit.</p></div>
+                <div class="pricing-faq">
+                    <details><summary>What’s different about each plan?</summary><p>Citrus includes weekly meal plans and a monthly mentor session. Tropical adds personalised meal plans, shopping lists and two monthly sessions. Berry includes tailored plans, weekly coaching and unlimited mentor support.</p></details>
+                    <details><summary>Who will guide me?</summary><p>Jaden Simon is the Citrus mentor, Kea Khumalo is the Tropical mentor and Thando Moreleta is the Berry mentor. Visit each plan for the full details.</p></details>
+                    <details><summary>Can I complete a real subscription here?</summary><p>No. This website is a demonstration: its checkout does not process payments or create subscriptions.</p></details>
+                </div>
+            </section>
+
+            <section class="pricing-endcap">
+                <p class="pricing-kicker">CURIOUS ABOUT THE GOODNESS?</p>
+                <h2>There’s more to fruit <em>than meets the eye.</em></h2>
+                <a href="../Unlock/index.html">Discover the benefits <span aria-hidden="true">↗</span></a>
+            </section>
         </div>
-    
-        <script src = "../Javascript/dietPlans.js"></script>
     </main>
       
     <footer id="footerItem">
